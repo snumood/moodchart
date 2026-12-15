@@ -25,7 +25,7 @@ async function loadJournalShare() {
     sw.checked = journalShareActive.length > 0;
     // Switching off must stay possible even when no clinician can be selected any more.
     sw.disabled = !sw.checked && !journalShareDoctors.length;
-    if (doctors.error && !sw.checked) { link.hidden = false; msg.textContent = I18N.t('계정에서 병원코드와 환자번호를 먼저 연결해 주세요.'); return; }
+    if (doctors.error && !sw.checked) { link.hidden = false; msg.textContent = I18N.t('공유하려면 계정에서 환자번호(병록번호)를 먼저 연결해 주세요. 병원코드는 필요 없어요.'); return; }
     if (!sw.checked && !journalShareDoctors.length) { msg.textContent = I18N.t('같은 병원에 승인된 의료진이 없습니다.'); return; }
     msg.textContent = I18N.t(sw.checked ? '기록을 공유하고 있어요.' : '기록을 공유하지 않고 있어요.');
   } catch {
